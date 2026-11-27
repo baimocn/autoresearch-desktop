@@ -3,6 +3,15 @@ node_modules/
 dist/
 *.log
 
+# 运行时状态与凭据
+#
+# autoresearch-state.json 是任务根的运行时状态（init 写入），不是源码。
+# 仓库根出现它会让仓库根被误判为任务根（ablation-mode 注释记录过
+# 由此引发的会话误绑），故只锚定根目录这一份。
+/autoresearch-state.json
+.env
+.env.*
+
 # Python 编译缓存。
 #
 # 为什么必须忽略：assets/ 下的上游 Python 脚本会在被导入或执行时生成
@@ -31,5 +40,6 @@ _vision_test/
 # 编辑器与系统
 .vscode/
 .idea/
+.DS_Store
 Thumbs.db
 desktop.ini

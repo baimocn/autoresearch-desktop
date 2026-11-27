@@ -230,6 +230,8 @@ SOP 经验理论提供 `autoresearch-task-sop`，含 34 条执行规则、L1 到
 
 有两条需要 Linux 验证的问题还没验。`zip.js` 的排除规则对文件名大小写敏感，以及凭据文件的 `chmod 0600` 在 POSIX 上是否真的生效。Windows 上实测 `chmodSync` 不抛错但权限仍是 666，工具却对着用户声称 0600，这一条在 Windows 上确实不成立。
 
+全新克隆有几处已知缺口（2026-11-27 在 Linux 上实测，`npm run check` 其余步骤均通过）：覆盖断言引用的 upstream-0.3.10 资产与 `scripts/selftest-task-fingerprint.mjs`、`scripts/selftest-format-repair.mjs` 尚未入库，相关步骤按设计 fail-closed；`assets/sop/tools/harbor_task_contract.py` 与漂移基线不一致（基线是较新的一份），`upstream:check` 会报 DRIFTED；`tool-registry-guard` 需要源码树解析根（根 `node_modules` 里要有各 `dsh-*` 包的链接，`profile:install` 只建 profile 侧）；`selftest-feasibility-direction` 用 `python` 调解释器，Linux 上只有 `python3` 时会失败。补齐资产并重写基线后这些步骤应恢复全绿。
+
 ## 目录里还有一个更早的审查
 
 `docs/adversarial-review-round2.md` 记着八项确认的缺陷和五项被推翻的猜测。留下的价值主要在后一半，那五项我一开始怀疑有问题，实测下来站得住，写下来免得后面有人重复劳动。
